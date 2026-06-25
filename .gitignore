@@ -23,3 +23,7 @@ prompt.txt
 ~$*
 db.sqlite3*
 docker/backup-usb.sh
+
+# Scratch folder
+scratch/
+
