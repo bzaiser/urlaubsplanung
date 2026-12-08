@@ -14,7 +14,8 @@ cd "$ROOT_DIR"
 
 # Pull new changes from git
 echo "Pulling from git repository..."
-git pull origin $(git rev-parse --abbrev-ref HEAD)
+GIT_SAFE="git -c safe.directory=*"
+$GIT_SAFE pull origin $($GIT_SAFE rev-parse --abbrev-ref HEAD)
 
 # Fix permissions
 echo "Ensuring project-wide permissions..."
@@ -23,7 +24,7 @@ chmod +x manage.py
 
 # Syncing requirements (inside running container)
 echo "Syncing requirements..."
-docker compose --env-file .env exec web pip install -q --no-cache-dir -r requirements.txt
+docker compose --env-file .env exec -u root web pip install -q --no-cache-dir --root-user-action=ignore -r requirements.txt
 
 # Run database migrations
 echo "Database migrations..."
